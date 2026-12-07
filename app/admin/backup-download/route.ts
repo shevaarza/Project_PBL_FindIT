@@ -11,7 +11,7 @@ import { RemoteFactory } from '@/lib/backup/remote-storage';
 import { RestoreManager } from '@/lib/backup/restore-manager';
 import { fiAdminLabel } from '@/lib/backup-ui';
 
-export const maxDuration = 3600;
+export const maxDuration = 300;
 
 // Manual extra: an admin downloads a backup file from Supabase Storage to their own computer.
 // Nothing is stored locally by the system itself; the file is streamed and the temp copy removed.
