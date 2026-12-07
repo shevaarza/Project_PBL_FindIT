@@ -1324,6 +1324,33 @@ textarea.form-control {
     gap: 6px 24px;
 }
 
+.fi-footer-links {
+    display: flex;
+    gap: 16px;
+}
+
+.fi-footer-links a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.fi-footer-disclaimer {
+    flex: 1 1 100%;
+    margin: 4px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+.fi-prose h2 {
+    margin-top: 1.6rem;
+    font-size: 1.1rem;
+}
+
+.fi-prose p,
+.fi-prose li {
+    line-height: 1.65;
+}
+
 /* 18. Responsive rules */
 @media (max-width: 991.98px) {
     .fi-container {
@@ -1889,22 +1916,23 @@ textarea.form-control {
 
 /* Alert count in the navigation bar */
 .fi-nav-count {
-    display: inline-flex;          
-    align-items: center;           
-    justify-content: center;       
-    vertical-align: middle;       
-    position: relative;           
-    top: -1px;                     
-    min-width: 1.1rem;            
-    height: 1.1rem;                
-    padding: 0 6px;                
-    color: #fff;                 
-    font-size: 0.68rem;            
-    font-weight: 700;              
-    line-height: 1;                
-    background: #B9473C;           
-    border-radius: 999px;          
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 6px;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+    background: #B9473C;
+    border-radius: 999px;
 }
+
 /* ==========================================================================
    19. Notifications, alerts and toasts
    Uses the existing FindIT tokens (cream paper, olive green, status colours).
@@ -3141,6 +3169,7 @@ a.fi-profile-stat:hover {
     position: absolute;
     inset: 0;
     background: rgba(246, 243, 236, 0.82);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     cursor: zoom-out;
 }
@@ -3318,10 +3347,579 @@ a.fi-profile-stat:hover {
 }
 
 
+/* ---------------------------------------------------------------
+   Profile: card titles with an icon, email verification,
+   password strength meter and the photo crop dialog
+   --------------------------------------------------------------- */
+.fi-card-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.fi-card-title .fi-profile-h {
+    margin: 0;
+}
+
+.fi-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    color: var(--fi-ink);
+    background: var(--fi-paper);
+    border: 1px solid var(--fi-border);
+    border-radius: var(--fi-radius-sm);
+}
+
+.fi-card-sub {
+    margin: 2px 0 0;
+    color: var(--fi-muted);
+    font-size: 0.85rem;
+}
+
+.fi-verify-card {
+    border-color: #E5D08A;
+}
+
+.fi-verify-card .fi-card-icon {
+    color: var(--fi-warning-ink);
+    background: var(--fi-warning-bg);
+    border-color: transparent;
+}
+
+.fi-verify-card--ok {
+    border-color: var(--fi-lime-deep);
+}
+
+.fi-verify-card--ok .fi-card-icon {
+    color: var(--fi-success-ink);
+    background: var(--fi-success-bg);
+}
+
+.fi-verify-steps {
+    margin: 0 0 16px;
+    padding-left: 1.25rem;
+    color: var(--fi-ink-soft);
+}
+
+.fi-verify-steps li + li {
+    margin-top: 4px;
+}
+
+/* Password strength meter */
+.fi-strength-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--fi-muted);
+    font-size: 0.82rem;
+}
+
+.fi-strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.fi-strength-bar {
+    height: 8px;
+    background: var(--fi-paper-2);
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+
+.fi-strength[data-level="1"] .fi-strength-bar:nth-child(-n+1) { background: #C95C4E; }
+.fi-strength[data-level="2"] .fi-strength-bar:nth-child(-n+2) { background: #D9A83A; }
+.fi-strength[data-level="3"] .fi-strength-bar:nth-child(-n+3) { background: #8DAA4F; }
+.fi-strength[data-level="4"] .fi-strength-bar { background: #4F7A3A; }
+
+.fi-strength[data-level="1"] .fi-strength-label { color: var(--fi-danger-ink); }
+.fi-strength[data-level="2"] .fi-strength-label { color: var(--fi-warning-ink); }
+.fi-strength[data-level="3"] .fi-strength-label,
+.fi-strength[data-level="4"] .fi-strength-label { color: var(--fi-success-ink); }
+
+.fi-strength-label {
+    font-weight: 600;
+}
+
+.fi-strength-hint {
+    margin: 8px 0 0;
+    color: var(--fi-muted);
+    font-size: 0.8rem;
+}
+
+/* Photo crop dialog (reuses the dimmed full-screen layer of the lightbox) */
+.fi-crop-card {
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 360px);
+    padding: 22px;
+    background: var(--fi-surface);
+    border-radius: var(--fi-radius-md);
+    box-shadow: 0 20px 50px rgba(59, 67, 51, 0.35);
+}
+
+.fi-cropper .fi-lightbox-backdrop {
+    cursor: default;
+}
+
+.fi-crop-title {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+}
+
+.fi-crop-help {
+    margin: 0 0 14px;
+    color: var(--fi-muted);
+    font-size: 0.85rem;
+}
+
+.fi-crop-viewport {
+    position: relative;
+    width: min(100%, 300px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #2B2F26;
+    border-radius: 12px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.fi-crop-viewport:active {
+    cursor: grabbing;
+}
+
+/* The viewport takes keyboard focus (arrow keys move, +/- zoom), so show it clearly. */
+.fi-crop-viewport:focus-visible {
+    outline: 3px solid var(--fi-lime-deep);
+    outline-offset: 3px;
+}
+
+.fi-crop-viewport img {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* The circle that shows what will be kept. */
+.fi-crop-mask {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+}
+
+.fi-crop-zoom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 0;
+    color: var(--fi-muted);
+    font-size: 0.85rem;
+}
+
+.fi-crop-zoom input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fi-crop-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
 
 
-/* Item photos in the admin pages (camera / uploaded photo from the report) */
-.fi-cell-with-thumb { display: inline-flex; align-items: center; gap: 12px; }
-.fi-thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; border: 1px solid #d9d4c3; background: #fff; display: block; flex: 0 0 auto; }
-.fi-photo-frame { margin: 0 0 16px; }
-.fi-photo-frame img { display: block; max-width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; border: 1px solid #d9d4c3; background: #fff; }
+/* Public item detail photo */
+.fi-item-detail-photo {
+    width: 100%;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: var(--fi-paper-2);
+    border: 1px solid var(--fi-border);
+    border-radius: 20px;
+}
+.fi-item-detail-photo img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 20px;
+}
+
+/* Admin item photo thumbnail */
+.fi-admin-item-thumbnail {
+    display: block;
+    width: 76px;
+    height: 64px;
+    margin-bottom: 8px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--fi-border);
+}
+
+.fi-admin-item-no-photo {
+    display: flex;
+    width: 76px;
+    height: 64px;
+    margin-bottom: 8px;
+    align-items: center;
+    justify-content: center;
+    background: var(--fi-paper-2);
+    color: var(--fi-muted);
+    border-radius: 12px;
+    font-size: 0.7rem;
+}
+
+/* Admin claim detail item photo */
+.fi-claim-item-photo {
+    width: 100%;
+    margin-bottom: 32px;
+    overflow: hidden;
+    background: var(--fi-paper-2);
+    border: 1px solid var(--fi-border);
+    border-radius: 20px;
+}
+
+.fi-claim-item-photo img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 20px !important;
+}
+
+/* Item photo crop: a 4:3 rectangle instead of the round profile frame */
+.fi-cropper-rect .fi-crop-card {
+    width: min(92vw, 420px);
+}
+
+.fi-cropper-rect .fi-crop-viewport {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.fi-cropper-rect .fi-crop-mask {
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+/* Rule-of-thirds grid on top of the crop frame (looks only, does not change the crop) */
+.fi-cropper-rect .fi-crop-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55));
+    background-repeat: no-repeat;
+    background-size: 1px 100%, 1px 100%, 100% 1px, 100% 1px;
+    background-position: 33.333% 0, 66.666% 0, 0 33.333%, 0 66.666%;
+}
+
+/* File input: make the "Choose File" button rounded and evenly spaced inside the field */
+.form-control[type="file"] {
+    padding: 7px 6px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.form-control[type="file"]::file-selector-button {
+    margin: 0 10px 0 0;
+    padding: 4px 12px;
+    font-size: 0.9rem;
+    color: var(--fi-neutral-ink);
+    background-color: var(--fi-neutral-bg);
+    border: 0;
+    border-radius: 7px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.form-control[type="file"]:hover::file-selector-button {
+    background-color: var(--fi-lime-soft);
+}
+
+/* ==========================================================================
+   Student First-Time Onboarding Guide (Spotlight Tour)
+   ========================================================================== */
+.fi-guide-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.fi-guide-modal[hidden] {
+    display: none;
+}
+
+.fi-guide-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+}
+
+.fi-guide-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 40, 29, 0.58);
+    transition: background-color 0.2s ease;
+}
+
+.fi-guide-modal.has-spotlight .fi-guide-backdrop {
+    background: transparent;
+}
+
+.fi-guide-spotlight {
+    position: fixed;
+    z-index: 1091;
+    border-radius: 14px;
+    border: 3px solid #E4F0B5;
+    box-shadow:
+        0 0 0 5px rgba(102, 121, 74, 0.42),
+        0 0 0 9999px rgba(34, 40, 29, 0.62);
+    pointer-events: none;
+    transition:
+        top 0.25s ease,
+        left 0.25s ease,
+        width 0.25s ease,
+        height 0.25s ease;
+    animation: fiGuidePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes fiGuidePulse {
+    0%, 100% {
+        border-color: #E4F0B5;
+    }
+    50% {
+        border-color: #FFFFFF;
+    }
+}
+
+.fi-guide-card {
+    position: fixed;
+    z-index: 1092;
+    width: min(440px, calc(100vw - 24px));
+    background: #FFFFFF;
+    color: #3B4333;
+    border: 1px solid #E2DDD0;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(34, 40, 29, 0.28);
+    transition: top 0.22s ease, left 0.22s ease;
+}
+
+.fi-guide-card[data-placement="center"] {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.fi-guide-arrow {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #F6F3EC;
+    border: 1px solid #E2DDD0;
+    transform: rotate(45deg);
+    display: none;
+}
+
+.fi-guide-card[data-placement="bottom"] .fi-guide-arrow {
+    display: block;
+    top: -8px;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.fi-guide-card[data-placement="top"] .fi-guide-arrow {
+    display: block;
+    bottom: -8px;
+    background: #FAF8F3;
+    border-left: 0;
+    border-top: 0;
+}
+
+.fi-guide-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #F6F3EC;
+    border-bottom: 1px solid #E6E1D4;
+    border-radius: 17px 17px 0 0;
+}
+
+.fi-guide-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #566839;
+}
+
+.fi-guide-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #5B6352;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fi-guide-close:hover {
+    background: #E8E3D5;
+    color: #2B3224;
+}
+
+.fi-guide-body {
+    padding: 20px 20px 16px;
+}
+
+.fi-guide-step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.fi-guide-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #E4F0B5;
+    color: #46562D;
+    flex-shrink: 0;
+}
+
+.fi-guide-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #F1EFE8;
+    color: #566839;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.fi-guide-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #2B3224;
+    margin-bottom: 8px;
+}
+
+.fi-guide-text {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #4A5240;
+    margin-bottom: 14px;
+}
+
+.fi-guide-tip {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #F6F3EC;
+    border-left: 3px solid #66794A;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    color: #4A5240;
+}
+
+.fi-guide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 20px 16px;
+    border-top: 1px solid #EFECE2;
+    background: #FAF8F3;
+    border-radius: 0 0 17px 17px;
+}
+
+.fi-guide-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fi-guide-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #D5CFC0;
+    cursor: pointer;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.fi-guide-dot.is-active {
+    width: 22px;
+    background: #66794A;
+}
+
+.fi-guide-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.fi-guide-skip {
+    color: #6B7262;
+    text-decoration: none;
+}
+
+.fi-guide-skip:hover {
+    color: #3B4333;
+    text-decoration: underline;
+}
+
+@media (max-width: 575.98px) {
+    .fi-guide-body {
+        padding: 16px 16px 12px;
+    }
+
+    .fi-guide-foot {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 16px 14px;
+    }
+
+    .fi-guide-dots {
+        justify-content: center;
+    }
+
+    .fi-guide-actions {
+        justify-content: space-between;
+        margin-left: 0;
+    }
+}
