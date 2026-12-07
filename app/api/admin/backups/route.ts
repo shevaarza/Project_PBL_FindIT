@@ -10,7 +10,7 @@ import { fiAdminLabel } from '@/lib/backup-ui';
 import { resetDbPool } from '@/lib/db';
 import { clearSession } from '@/lib/session';
 
-export const maxDuration = 3600;
+export const maxDuration = 300;
 
 // Backup Now and Restore (POST target of admin/backups.php). Works without the database.
 export async function POST(req: Request) {
