@@ -58,7 +58,12 @@ export class BackupConfig {
   static baseDir(): string {
     let dir = BackupConfig.env('BACKUP_DIR');
     if (dir === '') {
-      dir = BackupConfig.isWindows() ? 'C:\\FindIT_Backups' : path.join(path.dirname(BackupConfig.root()), 'FindIT_Backups');
+      // CHANGED: on Vercel only the temp folder is writable (backups are made from your own computer).
+      if (process.env.VERCEL) {
+        dir = path.join(os.tmpdir(), 'FindIT_Backups');
+      } else {
+        dir = BackupConfig.isWindows() ? 'C:\\FindIT_Backups' : path.join(path.dirname(BackupConfig.root()), 'FindIT_Backups');
+      }
     }
     dir = dir.replace(/[\\/]+$/, '');
     BackupConfig.assertOutsideWebsite(dir);
