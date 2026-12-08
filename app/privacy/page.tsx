@@ -7,6 +7,9 @@ export const metadata: Metadata = { title: 'Privacy | FindIT' };
 // Static information page. It does not need the database.
 export default async function PrivacyPage() {
   const info = fiSiteInfo();
+  // WhatsApp wants digits only with the country code: 0812... becomes 62812...
+  const digits = info.phone.replace(/\D/g, '');
+  const waNumber = digits.startsWith('0') ? `62${digits.slice(1)}` : digits.startsWith('62') ? digits : `62${digits}`;
 
   return (
     <>
@@ -56,8 +59,16 @@ export default async function PrivacyPage() {
                     Email: <a href={`mailto:${info.email}`}>{info.email}</a>
                   </li>
                 )}
+                {info.phone !== '' && (
+                  <li>
+                    WhatsApp:{' '}
+                    <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer">
+                      {info.phone}
+                    </a>
+                  </li>
+                )}
                 {info.social !== '' && <li>{info.social}</li>}
-                {info.email === '' && info.social === '' && <li>Contact details have not been set yet.</li>}
+                {info.email === '' && info.phone === '' && info.social === '' && <li>Contact details have not been set yet.</li>}
               </ul>
             </section>
           </div>
